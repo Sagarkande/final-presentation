@@ -1,0 +1,61 @@
+import random
+
+#Welcome + Input/Output + Strings
+print("Welcome to professor assistant version 1.0.")
+professor_name = input("Please Enter Your Name: ")
+print("Hello Professor. " + professor_name +
+      ", I am here to help you create exams from a question bank.")
+
+#Decision + Repetition (while loop)
+while True:
+    answer = input("Do you want me to help you create an exam (Yes to proceed | No to quit the program)? ")
+
+    if answer == "Yes":
+
+        #Files + Exception Handling + Dictionary + List
+        file_path = input("Please Enter the Path to the Question Bank. ")
+
+        try:
+            question_bank = {}
+            keys_list = []
+
+            with open(file_path, "r") as file:
+                lines = file.readlines()
+
+            i = 0
+            while i < len(lines):
+                question = lines[i].strip()
+                answer = lines[i + 1].strip()
+                question_bank[question] = answer
+                keys_list.append(question)
+                i += 2
+
+            print("Yes, indeed the path you provided includes questions and answers.")
+
+            #Random Selection + Lists + Tuples + File Writing
+            num_questions = int(input("How many question-answer pairs do you want to include in your exam? "))
+            output_file = input("Where do you want to save your exam? ")
+
+            selected = []
+
+            for i in range(num_questions):
+                index = random.randint(0, len(keys_list) - 1)
+                question = keys_list[index]
+                answer = question_bank[question]
+                selected.append((question, answer))
+
+            with open(output_file, "w") as f:
+                for question, answer in selected:
+                    f.write(question + "\n")
+                    f.write(answer + "\n\n")
+
+            print("Congratulations Professor " + professor_name +
+                  ". Your exam is created and saved in " + output_file + ".")
+
+        except FileNotFoundError:
+            print("File not found. Please check the path and try again.")
+
+    #Repetition Structure (loop back or quit)
+    else:
+        print("Thank you professor " + professor_name + ". Have a good day!")
+        break
